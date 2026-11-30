@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Luis & Evelyn — 16 de Enero de 2027 | Invitación de Boda</title>
-  <meta name="description" content="Con la bendición de Dios y de nuestros padres, tenemos el honor de invitarte a celebrar nuestra boda el 16 de enero de 2027." />
+  <meta name="description" content="Con la bendición de Dios y de nuestros padres, tenemos el honor de invitarte a celebrar nuestra boda el 16 de enero de 2027 en Amatitlán." />
 
   <!-- Open Graph / Vista previa elegante al compartir en WhatsApp -->
   <meta property="og:type" content="website" />
@@ -24,13 +24,13 @@
       theme: {
         extend: {
           colors: {
-            ivory: '#FBF9F5',
-            sand: '#F3EFEA',
-            champagne: '#E8DFD3',
-            gold: '#B59461',
-            goldDark: '#967646',
-            charcoal: '#2C2A29',
-            taupe: '#6E6862',
+            ivory: '#F6FAFD',       /* Blanco perla con matiz celeste suave */
+            sand: '#EBF3FA',        /* Celeste niebla pastel */
+            champagne: '#D6E5F3',   /* Celeste hielo para bordes y tarjetas */
+            gold: '#6C95BA',        /* Azul celeste polvo / acento principal */
+            goldDark: '#4F779B',    /* Celeste profundo para contraste */
+            charcoal: '#1E2E3D',    /* Azul marino pizarra oscuro para lectura */
+            taupe: '#5B7083',       /* Gris azulado suave para subtítulos */
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -43,8 +43,8 @@
 
   <style>
     body {
-      background-color: #FBF9F5;
-      color: #2C2A29;
+      background-color: #F6FAFD;
+      color: #1E2E3D;
       font-family: 'Montserrat', sans-serif;
       overflow-x: hidden;
     }
@@ -53,31 +53,67 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
-    /* Sello de Lacre 3D */
+    /* Sello de Lacre 3D en tono Celeste Polvo / Plata Azul */
     .wax-seal {
-      background: radial-gradient(circle at 35% 35%, #cfa972, #a8824a 65%, #7e5f32 100%);
+      background: radial-gradient(circle at 35% 35%, #96B9D9, #6C95BA 65%, #4A7194 100%);
       box-shadow:
-        0 10px 25px -5px rgba(126, 95, 50, 0.45),
-        inset 0 2px 4px rgba(255, 255, 255, 0.4),
-        inset 0 -3px 6px rgba(68, 49, 22, 0.5);
+        0 10px 25px -5px rgba(74, 113, 148, 0.48),
+        inset 0 2px 4px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(30, 46, 61, 0.45);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
     .wax-seal:hover {
-      transform: scale(1.06);
+      transform: scale(1.07);
       box-shadow:
-        0 15px 30px -5px rgba(126, 95, 50, 0.55),
-        inset 0 2px 5px rgba(255, 255, 255, 0.5),
-        inset 0 -3px 6px rgba(68, 49, 22, 0.5);
+        0 15px 30px -5px rgba(74, 113, 148, 0.58),
+        inset 0 2px 5px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(30, 46, 61, 0.45);
+    }
+
+    /* Estructura visual del Sobre en la pantalla inicial */
+    .envelope-card {
+      position: relative;
+      background: linear-gradient(180deg, #FBFDFF 0%, #EBF3FA 100%);
+      border: 1px solid #C8DCEF;
+      box-shadow: 0 24px 55px -15px rgba(30, 46, 61, 0.16);
+      perspective: 1200px;
+    }
+
+    /* Solapas laterales e inferior del sobre */
+    .envelope-flap-left {
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      background: linear-gradient(135deg, #E4EFF9 0%, #D9E8F6 100%);
+    }
+    .envelope-flap-right {
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      background: linear-gradient(225deg, #E4EFF9 0%, #D9E8F6 100%);
+    }
+    .envelope-flap-bottom {
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      background: linear-gradient(0deg, #DCEAF7 0%, #EBF4FC 100%);
+    }
+
+    /* Solapa superior triangular que se abre hacia arriba */
+    .envelope-flap-top {
+      clip-path: polygon(0 0, 100% 0, 50% 56%);
+      background: linear-gradient(180deg, #F4F9FE 0%, #DCEAF7 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      filter: drop-shadow(0 6px 10px rgba(30, 46, 61, 0.08));
+    }
+
+    #envelope-overlay.opening .envelope-flap-top {
+      transform: rotateX(180deg);
     }
 
     /* Transición de Apertura del Sobre */
     #envelope-overlay {
-      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
     }
     #envelope-overlay.opened {
       opacity: 0;
-      transform: translateY(-24px) scale(1.02);
+      transform: translateY(-24px) scale(1.03);
       pointer-events: none;
     }
 
@@ -119,45 +155,68 @@
   </audio>
 
   <!-- =========================================================
-       1. SOBRE DE BIENVENIDA (PANTALLA DE APERTURA)
+       1. SOBRE DE BIENVENIDA CON DISEÑO DE SOBRE Y SOLAPAS
   ========================================================== -->
-  <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ivory px-6 text-center">
+  <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#EEF5FC] via-[#F6FAFD] to-[#E5EFF9] px-4 sm:px-6 text-center">
     <!-- Marco fino decorativo -->
     <div class="pointer-events-none absolute inset-4 sm:inset-8 border border-gold/30"></div>
     <div class="pointer-events-none absolute inset-5 sm:inset-9 border border-gold/15"></div>
 
-    <div class="relative z-10 max-w-md flex flex-col items-center">
-      <p class="text-[11px] uppercase tracking-[0.35em] text-taupe mb-4">Invitación de Boda</p>
+    <div class="relative z-10 w-full max-w-lg flex flex-col items-center">
+      <p class="text-[11px] uppercase tracking-[0.35em] text-taupe mb-2">Invitación de Boda</p>
 
-      <h1 class="font-editorial text-4xl sm:text-5xl font-normal tracking-wide text-charcoal mb-2">
+      <h1 class="font-editorial text-4xl sm:text-5xl font-normal tracking-wide text-charcoal mb-1">
         Luis <span class="italic text-gold">&</span> Evelyn
       </h1>
 
-      <p class="text-xs tracking-[0.25em] uppercase text-taupe mb-10">
+      <p class="text-xs tracking-[0.25em] uppercase text-taupe mb-7">
         16 · Enero · 2027
       </p>
 
-      <!-- Sello de Lacre Interactivo -->
-      <button
-        id="open-envelope-btn"
-        aria-label="Abrir invitación"
-        class="wax-seal group relative w-28 h-28 rounded-full flex items-center justify-center cursor-pointer focus:outline-none"
-      >
-        <div class="w-20 h-20 rounded-full border border-amber-100/40 flex items-center justify-center">
-          <span class="font-editorial text-2xl tracking-widest text-amber-50/95 font-medium select-none">
-            L&E
-          </span>
+      <!-- Cuerpo del Sobre con Solapas Diagonales -->
+      <div class="envelope-card w-full max-w-[430px] h-[270px] sm:h-[295px] rounded-2xl overflow-hidden flex items-center justify-center">
+        <div class="envelope-flap-left absolute inset-0 pointer-events-none"></div>
+        <div class="envelope-flap-right absolute inset-0 pointer-events-none"></div>
+        <div class="envelope-flap-bottom absolute inset-0 pointer-events-none border-t border-white/60"></div>
+
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 430 295" preserveAspectRatio="none">
+          <line x1="0" y1="295" x2="215" y2="136" stroke="#B9D2E8" stroke-width="1" />
+          <line x1="430" y1="295" x2="215" y2="136" stroke="#B9D2E8" stroke-width="1" />
+        </svg>
+
+        <!-- Solapa Superior Triangular -->
+        <div class="envelope-flap-top absolute inset-0 pointer-events-none z-10">
+          <svg class="w-full h-full" viewBox="0 0 430 295" preserveAspectRatio="none">
+            <polyline points="0,0 215,165 430,0" fill="none" stroke="#B4CEE6" stroke-width="1.2" />
+          </svg>
         </div>
-      </button>
+
+        <!-- Sello de Lacre en el centro del cierre del sobre -->
+        <button
+          id="open-envelope-btn"
+          aria-label="Abrir invitación"
+          class="wax-seal group relative z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center cursor-pointer focus:outline-none mt-2"
+        >
+          <div class="w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-full border border-sky-100/60 flex items-center justify-center">
+            <span class="font-editorial text-2xl tracking-widest text-white font-medium select-none">
+              L&E
+            </span>
+          </div>
+        </button>
+
+        <div class="absolute bottom-3.5 inset-x-0 z-10 pointer-events-none">
+          <span class="font-editorial italic text-base text-taupe/90">Para ti, con cariño</span>
+        </div>
+      </div>
 
       <button
         id="open-text-btn"
-        class="mt-8 text-xs uppercase tracking-[0.3em] text-charcoal/80 hover:text-gold transition-colors cursor-pointer"
+        class="mt-7 text-xs uppercase tracking-[0.3em] text-charcoal/85 hover:text-gold transition-colors cursor-pointer"
       >
-        Toca el sello para abrir
+        Toca el sello para abrir el sobre
       </button>
 
-      <p class="mt-3 text-[11px] text-taupe/80 italic font-editorial text-base">
+      <p class="mt-2.5 text-[11px] text-taupe/85 italic font-editorial text-base">
         ♫ "Forever and Ever and Always" — Ryan Mack
       </p>
     </div>
@@ -185,7 +244,6 @@
 
     <span class="text-gold/40">|</span>
 
-    <!-- Enlace directo a YouTube por si abren la web sin el MP3 cargado -->
     <a
       href="https://www.youtube.com/results?search_query=Ryan+Mack+Forever+and+Ever+and+Always"
       target="_blank"
@@ -217,7 +275,7 @@
         </p>
 
         <!-- Monograma Superior -->
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-gold/40 mb-8">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-gold/40 bg-sand/60 mb-8">
           <span class="font-editorial text-2xl text-gold tracking-widest">L&E</span>
         </div>
 
@@ -241,7 +299,7 @@
           “El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección.”
         </p>
 
-        <div class="mt-12 animate-bounce text-gold/70">
+        <div class="mt-12 animate-bounce text-gold/80">
           <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
           </svg>
@@ -250,19 +308,19 @@
     </header>
 
     <!-- 3. BENDICIÓN Y MENSAJE DE BIENVENIDA -->
-    <section class="reveal py-20 px-6 bg-sand/60 border-y border-champagne/70">
+    <section class="reveal py-20 px-6 bg-sand/70 border-y border-champagne">
       <div class="max-w-2xl mx-auto text-center">
         <p class="text-[11px] uppercase tracking-[0.32em] text-gold mb-5">
           Con la bendición de Dios y de nuestros padres
         </p>
 
-        <!-- EDITABLE: Nombres de los padres de ambos -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 my-8 text-sm text-charcoal/90">
           <div class="space-y-1">
             <p class="text-[10px] uppercase tracking-[0.25em] text-taupe mb-2">Padres del Novio</p>
-            <p class="font-editorial text-xl">Sr. Padre del Novio</p>
-            <p class="font-editorial text-xl">Sra. Madre del Novio</p>
+            <p class="font-editorial text-xl">Edgar Enrique García Turcios</p>
+            <p class="font-editorial text-xl">Nancy Marisol Pérez Ortega</p>
           </div>
+          <!-- EDITABLE: Nombres de los padres de la novia -->
           <div class="space-y-1">
             <p class="text-[10px] uppercase tracking-[0.25em] text-taupe mb-2">Padres de la Novia</p>
             <p class="font-editorial text-xl">Sr. Padre de la Novia</p>
@@ -284,7 +342,7 @@
         <p class="text-[11px] uppercase tracking-[0.32em] text-gold mb-3">Reserva la Fecha</p>
         <h3 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-3">The Date</h3>
         <p class="text-xs uppercase tracking-[0.2em] text-taupe mb-10">
-          ✦ Rasca el recuadro dorado para descubrir el día ✦
+          ✦ Rasca el recuadro celeste para descubrir el día ✦
         </p>
 
         <!-- Contenedor Rasca y Gana -->
@@ -323,19 +381,19 @@
 
         <!-- Cuenta Regresiva -->
         <div id="countdown" class="mt-14 grid grid-cols-4 gap-3 sm:gap-6 max-w-md mx-auto">
-          <div class="rounded-xl bg-sand/80 border border-champagne py-4 px-2">
+          <div class="rounded-xl bg-sand/90 border border-champagne py-4 px-2">
             <span id="cd-days" class="block font-editorial text-3xl sm:text-4xl text-charcoal">00</span>
             <span class="text-[10px] uppercase tracking-[0.2em] text-taupe">Días</span>
           </div>
-          <div class="rounded-xl bg-sand/80 border border-champagne py-4 px-2">
+          <div class="rounded-xl bg-sand/90 border border-champagne py-4 px-2">
             <span id="cd-hours" class="block font-editorial text-3xl sm:text-4xl text-charcoal">00</span>
             <span class="text-[10px] uppercase tracking-[0.2em] text-taupe">Horas</span>
           </div>
-          <div class="rounded-xl bg-sand/80 border border-champagne py-4 px-2">
+          <div class="rounded-xl bg-sand/90 border border-champagne py-4 px-2">
             <span id="cd-mins" class="block font-editorial text-3xl sm:text-4xl text-charcoal">00</span>
             <span class="text-[10px] uppercase tracking-[0.2em] text-taupe">Min</span>
           </div>
-          <div class="rounded-xl bg-sand/80 border border-champagne py-4 px-2">
+          <div class="rounded-xl bg-sand/90 border border-champagne py-4 px-2">
             <span id="cd-secs" class="block font-editorial text-3xl sm:text-4xl text-charcoal">00</span>
             <span class="text-[10px] uppercase tracking-[0.2em] text-taupe">Seg</span>
           </div>
@@ -353,7 +411,7 @@
             alt="Luis Eduardo y Evelyn Yohana"
             class="w-full h-full object-cover object-center"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/55 via-transparent to-transparent flex items-end justify-center pb-8 px-6 text-center">
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent flex items-end justify-center pb-8 px-6 text-center">
             <p class="font-editorial italic text-2xl sm:text-3xl text-ivory">
               “Para siempre comienza hoy — L & E”
             </p>
@@ -372,54 +430,46 @@
 
         <!-- Línea de Tiempo Vertical -->
         <div class="relative border-l border-gold/40 ml-6 sm:ml-1/2 space-y-12 pl-8">
-          <!-- EDITABLE: Horarios y actividades -->
           <div class="relative">
             <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-ivory"></span>
             <p class="text-xs uppercase tracking-[0.25em] text-gold font-medium">15:30 hrs</p>
             <h4 class="font-editorial text-2xl text-charcoal mt-1">Recepción de Invitados</h4>
-            <p class="text-sm text-taupe mt-1">Bienvenida y acomodación en el jardín principal.</p>
+            <p class="text-sm text-taupe mt-1">Bienvenida y acomodación.</p>
           </div>
 
           <div class="relative">
             <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-ivory"></span>
             <p class="text-xs uppercase tracking-[0.25em] text-gold font-medium">16:00 hrs</p>
-            <h4 class="font-editorial text-2xl text-charcoal mt-1">Ceremonia Religiosa & Civil</h4>
+            <h4 class="font-editorial text-2xl text-charcoal mt-1">Ceremonia</h4>
             <p class="text-sm text-taupe mt-1">El momento en que diremos “Sí, acepto”.</p>
           </div>
 
           <div class="relative">
             <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-ivory"></span>
             <p class="text-xs uppercase tracking-[0.25em] text-gold font-medium">17:30 hrs</p>
-            <h4 class="font-editorial text-2xl text-charcoal mt-1">Cóctel & Sesión de Fotos</h4>
-            <p class="text-sm text-taupe mt-1">Brindis de bienvenida y música ambiental.</p>
+            <h4 class="font-editorial text-2xl text-charcoal mt-1">Compartir & Sesión de Fotos</h4>
+            <p class="text-sm text-taupe mt-1">Felicitaciones, fotografías y momento especial con los novios.</p>
           </div>
 
           <div class="relative">
             <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-ivory"></span>
             <p class="text-xs uppercase tracking-[0.25em] text-gold font-medium">19:00 hrs</p>
-            <h4 class="font-editorial text-2xl text-charcoal mt-1">Cena de Gala</h4>
-            <p class="text-sm text-taupe mt-1">Banquete especial y palabras de honor.</p>
+            <h4 class="font-editorial text-2xl text-charcoal mt-1">Celebración Familiar</h4>
+            <p class="text-sm text-taupe mt-1">Compartir de alimentos y palabras de honor.</p>
           </div>
 
           <div class="relative">
             <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-ivory"></span>
-            <p class="text-xs uppercase tracking-[0.25em] text-gold font-medium">20:30 hrs</p>
-            <h4 class="font-editorial text-2xl text-charcoal mt-1">Primer Baile & Celebración</h4>
-            <p class="text-sm text-taupe mt-1">¡A celebrar juntos en la pista de baile!</p>
-          </div>
-
-          <div class="relative">
-            <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-ivory"></span>
-            <p class="text-xs uppercase tracking-[0.25em] text-gold font-medium">23:30 hrs</p>
+            <p class="text-xs uppercase tracking-[0.25em] text-gold font-medium">21:30 hrs</p>
             <h4 class="font-editorial text-2xl text-charcoal mt-1">Cierre de la Velada</h4>
-            <p class="text-sm text-taupe mt-1">Despedida de los novios.</p>
+            <p class="text-sm text-taupe mt-1">Despedida y agradecimientos.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 7. LUGAR DEL EVENTO (VENUE) -->
-    <section class="reveal py-20 px-6 bg-sand/70 border-y border-champagne/70">
+    <section class="reveal py-20 px-6 bg-sand/75 border-y border-champagne">
       <div class="max-w-3xl mx-auto text-center">
         <p class="text-[11px] uppercase tracking-[0.32em] text-gold mb-3">Ubicación</p>
         <h3 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-8">Lugar de la Celebración</h3>
@@ -432,16 +482,14 @@
             </svg>
           </div>
 
-          <!-- EDITABLE: Nombre del salón / finca y dirección exacta -->
-          <h4 class="font-editorial text-3xl text-charcoal">Hacienda & Jardines Los Olivos</h4>
+          <h4 class="font-editorial text-3xl text-charcoal">Iglesia de Jesucristo SUD Barrio El Lago</h4>
           <p class="text-sm text-taupe mt-2 max-w-md mx-auto leading-relaxed">
-            Carretera a El Salvador, Km 16.5, Guatemala
+            Cantón Hospital Col, 13 ave A 6-52, Amatitlán
           </p>
 
           <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <!-- EDITABLE: Pega aquí el enlace real de Google Maps y Waze -->
             <a
-              href="https://maps.google.com/?q=Guatemala+City"
+              href="https://maps.google.com/?q=13+Avenida+A+6-52,+Amatitlan,+Guatemala"
               target="_blank"
               rel="noopener noreferrer"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-7 py-3 text-xs uppercase tracking-[0.2em] text-ivory hover:bg-gold transition-colors"
@@ -449,7 +497,7 @@
               Ver en Google Maps
             </a>
             <a
-              href="https://waze.com/ul?q=Guatemala+City"
+              href="https://waze.com/ul?q=13+Avenida+A+6-52,+Amatitlan,+Guatemala"
               target="_blank"
               rel="noopener noreferrer"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-charcoal/30 px-7 py-3 text-xs uppercase tracking-[0.2em] text-charcoal hover:border-gold hover:text-gold transition-colors"
@@ -466,35 +514,35 @@
       <div class="max-w-3xl mx-auto text-center">
         <p class="text-[11px] uppercase tracking-[0.32em] text-gold mb-3">Etiqueta</p>
         <h3 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-4">Código de Vestimenta</h3>
-        <p class="font-editorial italic text-2xl text-taupe mb-12">Formal / Jardín Elegante</p>
+        <p class="font-editorial italic text-2xl text-taupe mb-12">Formal / Elegante</p>
 
-        <!-- Paleta de Colores Sugerida -->
+        <!-- Paleta de Colores Sugerida en tonos celeste / azul / plata -->
         <div class="mb-12">
           <p class="text-xs uppercase tracking-[0.2em] text-taupe mb-4">Paleta de colores sugerida</p>
           <div class="flex items-center justify-center gap-4">
-            <span class="w-9 h-9 rounded-full bg-[#D9CBB8] border border-charcoal/10 shadow-inner" title="Arena"></span>
-            <span class="w-9 h-9 rounded-full bg-[#B59461] border border-charcoal/10 shadow-inner" title="Dorado Suave"></span>
-            <span class="w-9 h-9 rounded-full bg-[#9CA894] border border-charcoal/10 shadow-inner" title="Verde Salvia"></span>
-            <span class="w-9 h-9 rounded-full bg-[#C7A9A3] border border-charcoal/10 shadow-inner" title="Rosa Empolvado"></span>
-            <span class="w-9 h-9 rounded-full bg-[#3C4650] border border-charcoal/10 shadow-inner" title="Azul Noche"></span>
+            <span class="w-9 h-9 rounded-full bg-[#B9D5EA] border border-charcoal/10 shadow-inner" title="Celeste Pastel"></span>
+            <span class="w-9 h-9 rounded-full bg-[#7DA4C7] border border-charcoal/10 shadow-inner" title="Azul Polvo"></span>
+            <span class="w-9 h-9 rounded-full bg-[#9EB8C9] border border-charcoal/10 shadow-inner" title="Azul Niebla"></span>
+            <span class="w-9 h-9 rounded-full bg-[#CBD5E1] border border-charcoal/10 shadow-inner" title="Gris Perla"></span>
+            <span class="w-9 h-9 rounded-full bg-[#1E3A5F] border border-charcoal/10 shadow-inner" title="Azul Marino"></span>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
-          <div class="rounded-2xl bg-sand/70 border border-champagne p-7">
+          <div class="rounded-2xl bg-sand/80 border border-champagne p-7">
             <h4 class="font-editorial text-2xl text-charcoal mb-2">Damas</h4>
             <p class="text-sm text-taupe leading-relaxed">
-              Vestido largo o midi en tonos pastel, tierra o neutros. Sugerimos tacón ancho o plataforma cómoda para caminar en jardín.
+              Vestido formal largo o midi en tonos celeste pastel, azul suave, plata o neutros.
             </p>
-            <p class="text-xs text-gold mt-3 font-medium">
+            <p class="text-xs text-goldDark mt-3 font-medium">
               * Reservamos el color blanco y marfil exclusivamente para la novia.
             </p>
           </div>
 
-          <div class="rounded-2xl bg-sand/70 border border-champagne p-7">
+          <div class="rounded-2xl bg-sand/80 border border-champagne p-7">
             <h4 class="font-editorial text-2xl text-charcoal mb-2">Caballeros</h4>
             <p class="text-sm text-taupe leading-relaxed">
-              Traje formal completo en tonos clásicos (azul marino, gris, beige o negro) con camisa de vestir.
+              Traje formal en tonos clásicos (azul marino, gris, celeste humo o negro) con camisa de vestir.
             </p>
           </div>
         </div>
@@ -502,17 +550,17 @@
     </section>
 
     <!-- 9. MESA DE REGALOS / SOBRE -->
-    <section class="reveal py-16 px-6 bg-sand/50 border-y border-champagne/70">
+    <section class="reveal py-16 px-6 bg-sand/60 border-y border-champagne">
       <div class="max-w-xl mx-auto text-center">
         <p class="text-[11px] uppercase tracking-[0.32em] text-gold mb-3">Detalle de Bodas</p>
         <h3 class="font-editorial text-3xl sm:text-4xl text-charcoal mb-4">Lluvia de Sobres</h3>
         <p class="text-sm text-taupe leading-relaxed">
-          Su presencia en nuestra boda es el mejor regalo que podríamos recibir. Si desean tener un detalle adicional con nosotros, contaremos con un cofre para lluvia de sobres en la recepción.
+          Su presencia en nuestra boda es el mejor regalo que podríamos recibir. Si desean tener un detalle adicional con nosotros, contaremos con un cofre para lluvia de sobres.
         </p>
       </div>
     </section>
 
-    <!-- 10. CONFIRMACIÓN DE ASISTENCIA (RSVP CONECTADO A WHATSAPP) -->
+    <!-- 10. CONFIRMACIÓN DE ASISTENCIA (RSVP A 2 NÚMEROS DE WHATSAPP) -->
     <section id="rsvp" class="reveal py-24 px-6">
       <div class="max-w-xl mx-auto">
         <div class="text-center mb-10">
@@ -523,7 +571,7 @@
           </p>
         </div>
 
-        <form id="rsvp-form" class="rounded-2xl bg-sand/80 border border-champagne p-7 sm:p-10 shadow-sm space-y-6">
+        <form id="rsvp-form" class="rounded-2xl bg-sand/85 border border-champagne p-7 sm:p-10 shadow-sm space-y-6">
           <div>
             <label for="guest-name" class="block text-xs uppercase tracking-[0.2em] text-charcoal mb-2">
               Nombre y Apellido *
@@ -532,7 +580,7 @@
               type="text"
               id="guest-name"
               required
-              placeholder="Ej. Familia Morales / Ana Sofía López"
+              placeholder="Ej. Ana Sofía López"
               class="w-full rounded-xl bg-ivory border border-champagne px-4 py-3 text-sm text-charcoal placeholder:text-taupe/50 focus:border-gold focus:outline-none"
             />
           </div>
@@ -548,21 +596,6 @@
             >
               <option value="Sí, asistiré con mucho gusto">Sí, asistiré con mucho gusto</option>
               <option value="Lamentablemente no podré asistir">Lamentablemente no podré asistir</option>
-            </select>
-          </div>
-
-          <div id="guests-count-wrapper">
-            <label for="guests-count" class="block text-xs uppercase tracking-[0.2em] text-charcoal mb-2">
-              Número de pases confirmados
-            </label>
-            <select
-              id="guests-count"
-              class="w-full rounded-xl bg-ivory border border-champagne px-4 py-3 text-sm text-charcoal focus:border-gold focus:outline-none"
-            >
-              <option value="1 persona">1 persona</option>
-              <option value="2 personas" selected>2 personas</option>
-              <option value="3 personas">3 personas</option>
-              <option value="4 personas">4 personas</option>
             </select>
           </div>
 
@@ -597,6 +630,33 @@
             Confirmar por WhatsApp
           </button>
 
+          <!-- Selección de destino: solo se abre WhatsApp al hacer clic en uno de los botones -->
+          <div id="dual-whatsapp-box" class="hidden rounded-xl bg-ivory border border-gold/40 p-4 text-center space-y-3">
+            <p class="text-xs text-charcoal font-medium">
+              Selecciona a quién deseas enviar tu confirmación:
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+              <a
+                id="wa-link-bride"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full sm:w-auto rounded-full bg-gold px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] text-white hover:bg-goldDark transition-colors"
+              >
+                Whatsapp Novia ↗
+              </a>
+              <a
+                id="wa-link-groom"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full sm:w-auto rounded-full border border-gold px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] text-charcoal hover:bg-sand transition-colors"
+              >
+                Whatsapp Novio ↗
+              </a>
+            </div>
+          </div>
+
           <!-- Botón de respaldo para copiar el mensaje -->
           <div class="text-center">
             <button
@@ -606,7 +666,7 @@
             >
               O copiar mensaje de confirmación
             </button>
-            <p id="copy-feedback" class="hidden text-xs text-gold mt-2">
+            <p id="copy-feedback" class="hidden text-xs text-goldDark mt-2">
               ✓ Mensaje copiado al portapapeles
             </p>
           </div>
@@ -615,13 +675,13 @@
     </section>
 
     <!-- 11. FOOTER -->
-    <footer class="py-16 px-6 text-center border-t border-champagne bg-sand/40">
+    <footer class="py-16 px-6 text-center border-t border-champagne bg-sand/50">
       <p class="font-editorial italic text-2xl text-taupe mb-2">¡Esperamos verte ahí!</p>
       <h4 class="font-editorial text-4xl text-charcoal tracking-wide">
         Luis <span class="italic text-gold">&</span> Evelyn
       </h4>
       <p class="text-[11px] uppercase tracking-[0.3em] text-taupe mt-3">
-        16 · 01 · 2027
+        16 · 01 · 2027 · Amatitlán
       </p>
     </footer>
   </main>
@@ -634,12 +694,13 @@
       coupleNames: "Luis Eduardo & Evelyn Yohana",
       // Fecha de la boda: 16 de Enero de 2027 a las 16:00 hrs (hora de Guatemala)
       weddingDateISO: "2027-01-16T16:00:00-06:00",
-      // Número de WhatsApp destino (código de país 502 + número sin espacios)
-      whatsappNumber: "50242332196",
+      // Números de WhatsApp destino (código de país 502 + número sin espacios)
+      whatsappBride: "50258204596",
+      whatsappGroom: "50242332196",
     };
 
     /* ---------------------------------------------------------
-       1. APERTURA DEL SOBRE Y REPRODUCCIÓN DE CANCIÓN
+       1. APERTURA DEL SOBRE (SOLAPA + DESVANECIMIENTO) Y MÚSICA
     ---------------------------------------------------------- */
     const envelopeOverlay = document.getElementById("envelope-overlay");
     const openEnvelopeBtn = document.getElementById("open-envelope-btn");
@@ -681,13 +742,18 @@
     }
 
     function openInvitation() {
-      envelopeOverlay.classList.add("opened");
+      envelopeOverlay.classList.add("opening");
       musicBar.classList.remove("hidden");
       musicBar.classList.add("flex");
       playAudio();
+
+      setTimeout(() => {
+        envelopeOverlay.classList.add("opened");
+      }, 420);
+
       setTimeout(() => {
         envelopeOverlay.style.display = "none";
-      }, 950);
+      }, 1250);
     }
 
     openEnvelopeBtn.addEventListener("click", openInvitation);
@@ -715,18 +781,16 @@
       canvas.width = rect.width;
       canvas.height = rect.height;
 
-      // Degradado dorado metálico editorial
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, "#C9A978");
-      grad.addColorStop(0.5, "#B59461");
-      grad.addColorStop(1, "#9E7E4E");
+      grad.addColorStop(0, "#9DC0DE");
+      grad.addColorStop(0.5, "#78A1C4");
+      grad.addColorStop(1, "#5C85A8");
 
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Textura sutil de puntos
-      ctx.fillStyle = "rgba(255, 255, 255, 0.12)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
       for (let i = 0; i < 180; i++) {
         ctx.beginPath();
         ctx.arc(
@@ -739,8 +803,7 @@
         ctx.fill();
       }
 
-      // Texto central sobre la lámina dorada
-      ctx.fillStyle = "#FBF9F5";
+      ctx.fillStyle = "#F6FAFD";
       ctx.font = '500 13px "Montserrat", sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -839,40 +902,31 @@
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
     /* ---------------------------------------------------------
-       5. FORMULARIO RSVP CONECTADO DIRECTO A WHATSAPP
+       5. FORMULARIO RSVP CON SELECCIÓN DE WHATSAPP NOVIA / NOVIO
     ---------------------------------------------------------- */
     const attendanceSelect = document.getElementById("attendance");
-    const guestsCountWrapper = document.getElementById("guests-count-wrapper");
     const rsvpForm = document.getElementById("rsvp-form");
+    const dualWhatsappBox = document.getElementById("dual-whatsapp-box");
+    const waLinkBride = document.getElementById("wa-link-bride");
+    const waLinkGroom = document.getElementById("wa-link-groom");
     const copyRsvpBtn = document.getElementById("copy-rsvp-btn");
     const copyFeedback = document.getElementById("copy-feedback");
-
-    attendanceSelect.addEventListener("change", () => {
-      if (attendanceSelect.value.startsWith("Lamentablemente")) {
-        guestsCountWrapper.style.display = "none";
-      } else {
-        guestsCountWrapper.style.display = "block";
-      }
-    });
 
     function buildRsvpMessage() {
       const name = document.getElementById("guest-name").value.trim() || "Invitado";
       const attendance = attendanceSelect.value;
-      const count = document.getElementById("guests-count").value;
       const dietary = document.getElementById("dietary").value.trim();
       const wishes = document.getElementById("wishes").value.trim();
 
       let lines = [
         `💍 *Confirmación de Asistencia — Boda Luis & Evelyn*`,
         `📅 *Fecha:* 16 de Enero de 2027`,
+        `📍 *Lugar:* Iglesia de Jesucristo SUD Barrio El Lago, Amatitlán`,
         ``,
         `👤 *Nombre:* ${name}`,
         `✅ *Respuesta:* ${attendance}`,
       ];
 
-      if (!attendance.startsWith("Lamentablemente")) {
-        lines.push(`🎟️ *Pases confirmados:* ${count}`);
-      }
       if (dietary) {
         lines.push(`🍽️ *Restricción alimentaria:* ${dietary}`);
       }
@@ -887,8 +941,10 @@
       e.preventDefault();
       const message = buildRsvpMessage();
       const encodedText = encodeURIComponent(message);
-      const whatsappUrl = `https://wa.me/${WEDDING_CONFIG.whatsappNumber}?text=${encodedText}`;
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+      waLinkBride.href = `https://wa.me/${WEDDING_CONFIG.whatsappBride}?text=${encodedText}`;
+      waLinkGroom.href = `https://wa.me/${WEDDING_CONFIG.whatsappGroom}?text=${encodedText}`;
+      dualWhatsappBox.classList.remove("hidden");
     });
 
     copyRsvpBtn.addEventListener("click", () => {
