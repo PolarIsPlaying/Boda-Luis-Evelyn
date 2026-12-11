@@ -115,43 +115,63 @@
     }
 
     /* =========================================================
-       SOBRE ESTILO TEMPLATE: TARJETA QUE SUBE DEL SOBRE AL HACER SCROLL
+       SOBRE CON SOBRE-ABIERTO.WEBP + SOBRE-FRENTE.WEBP
     ========================================================== */
     .template-envelope-wrapper {
       position: relative;
       width: 100%;
       max-width: 440px;
       margin: 0 auto;
-      padding-top: 120px;
     }
 
-    .template-envelope-back {
+    .template-open-back-layer {
       position: relative;
-      background: linear-gradient(180deg, #B6D8F2 0%, #9CC5E6 100%);
-      border-radius: 18px 18px 8px 8px;
-      min-height: 220px;
       z-index: 5;
-      box-shadow: inset 0 4px 12px rgba(47, 86, 122, 0.2);
+      pointer-events: none;
     }
 
+    .template-open-back-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(30, 46, 61, 0.12));
+    }
+
+    .template-open-fallback {
+      display: none;
+      width: 100%;
+      height: 360px;
+      background: linear-gradient(180deg, #C7E1F5 0%, #AED2EE 100%);
+      border-radius: 14px;
+    }
+
+    .template-open-back-layer.missing-img .template-open-back-img {
+      display: none;
+    }
+    .template-open-back-layer.missing-img .template-open-fallback {
+      display: block;
+    }
+
+    /* Tarjeta blanca que sube desde el interior del sobre */
     .template-letter-card {
       position: relative;
       z-index: 15;
-      margin: -155px auto 0;
-      width: 88%;
+      margin: -225px auto 0;
+      width: 82%;
       background: #FFFFFF;
       border-radius: 6px;
       padding: 26px 22px 30px;
-      box-shadow: 0 14px 32px rgba(30, 46, 61, 0.16);
+      box-shadow: 0 14px 32px rgba(30, 46, 61, 0.18);
       border: 1px solid rgba(182, 210, 232, 0.45);
       transition: transform 0.18s ease-out;
       will-change: transform;
     }
 
+    /* Frente del sobre sobrepuesto abajo */
     .template-envelope-front-layer {
       position: relative;
       z-index: 25;
-      margin-top: -135px;
+      margin-top: -155px;
       pointer-events: none;
     }
 
@@ -159,23 +179,21 @@
       display: block;
       width: 100%;
       height: auto;
-      filter: drop-shadow(0 12px 24px rgba(30, 46, 61, 0.14));
+      filter: drop-shadow(0 10px 20px rgba(30, 46, 61, 0.14));
     }
 
     .template-front-fallback {
       display: none;
       width: 100%;
-      height: 230px;
+      height: 220px;
       background: linear-gradient(180deg, #CBE3F6 0%, #B4D5EF 100%);
       border-radius: 6px 6px 14px 14px;
       border: 1px solid #9EC4E4;
-      box-shadow: 0 12px 24px rgba(30, 46, 61, 0.14);
     }
 
     .template-envelope-front-layer.missing-img .template-envelope-front-img {
       display: none;
     }
-
     .template-envelope-front-layer.missing-img .template-front-fallback {
       display: block;
     }
@@ -222,7 +240,6 @@
       opacity: 0.98;
     }
 
-    /* Al hacer scroll hacia abajo, las nubes se deslizan hacia afuera y revelan el texto */
     .cloud-itinerary-item.clouds-cleared .cloud-img-left {
       transform: translateX(-125%) scale(0.9);
       opacity: 0;
@@ -429,44 +446,54 @@
       </div>
     </header>
 
-    <!-- 3. SOBRE DE ABAJO CON LA TARJETA DESLIZÁNDOSE AL HACER SCROLL -->
-    <section id="blessings-envelope-section" class="min-h-[125vh] flex flex-col items-center justify-start pt-14 sm:pt-20 pb-24 px-4 sm:px-6 bg-sand/70 border-y border-champagne text-center">
-      <div class="sticky top-10 sm:top-14 z-10 w-full max-w-xl mx-auto">
+    <!-- 3. BENDICIÓN Y PADRES ARRIBA + SOBRE CON CARTA DESLIZÁNDOSE AL HACER SCROLL -->
+    <section id="blessings-envelope-section" class="min-h-[130vh] flex flex-col items-center justify-start pt-14 sm:pt-20 pb-24 px-4 sm:px-6 bg-sand/70 border-y border-champagne text-center">
+      <div class="max-w-xl mx-auto mb-10">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-goldDark font-semibold mb-5">
+          Con la bendición de Dios y de nuestros padres
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-charcoal">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.24em] text-taupe mb-1">Padres del Novio</p>
+            <p class="font-editorial text-xl sm:text-2xl leading-snug">Edgar Enrique García Turcios</p>
+            <p class="font-editorial text-xl sm:text-2xl leading-snug">Nancy Marisol Pérez Ortega</p>
+          </div>
+
+          <!-- EDITABLE: Nombres de los padres de la novia -->
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.24em] text-taupe mb-1">Padres de la Novia</p>
+            <p class="font-editorial text-xl sm:text-2xl leading-snug">Sr. Padre de la Novia</p>
+            <p class="font-editorial text-xl sm:text-2xl leading-snug">Sra. Madre de la Novia</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky top-8 sm:top-12 z-10 w-full max-w-xl mx-auto">
         <p class="text-[11px] uppercase tracking-[0.25em] text-taupe mb-3">
-          Haz scroll lentamente para sacar la tarjeta del sobre
+          Haz scroll lentamente para sacar la carta del sobre
         </p>
 
         <div class="template-envelope-wrapper">
-          <div class="template-envelope-back"></div>
+          <!-- Parte abierta completa del sobre (./sobre-abierto.webp) -->
+          <div id="template-open-layer" class="template-open-back-layer">
+            <img
+              id="template-open-img"
+              src="./sobre-abierto.webp"
+              alt="Sobre celeste abierto con relieve floral"
+              class="template-open-back-img"
+            />
+            <div class="template-open-fallback"></div>
+          </div>
 
+          <!-- Carta blanca con únicamente el mensaje solicitado -->
           <div id="template-letter-card" class="template-letter-card">
-            <p class="text-[11px] uppercase tracking-[0.22em] text-goldDark font-semibold mb-4">
-              Con la bendición de Dios y de nuestros padres
-            </p>
-
-            <div class="grid grid-cols-1 gap-4 my-4 text-charcoal">
-              <div>
-                <p class="text-[10px] uppercase tracking-[0.24em] text-taupe mb-1">Padres del Novio</p>
-                <p class="font-editorial text-xl sm:text-2xl leading-snug">Edgar Enrique García Turcios</p>
-                <p class="font-editorial text-xl sm:text-2xl leading-snug">Nancy Marisol Pérez Ortega</p>
-              </div>
-
-              <!-- EDITABLE: Nombres de los padres de la novia -->
-              <div>
-                <p class="text-[10px] uppercase tracking-[0.24em] text-taupe mb-1">Padres de la Novia</p>
-                <p class="font-editorial text-xl sm:text-2xl leading-snug">Sr. Padre de la Novia</p>
-                <p class="font-editorial text-xl sm:text-2xl leading-snug">Sra. Madre de la Novia</p>
-              </div>
-            </div>
-
-            <div class="w-12 h-[1px] bg-gold/45 mx-auto my-5"></div>
-
             <p class="font-editorial text-xl sm:text-2xl text-charcoal leading-relaxed">
               Queridos familiares y amigos, su compañía y cariño hacen que este día sea aún más especial. Tenemos el honor de invitarles a celebrar el inicio de nuestra vida juntos.
             </p>
           </div>
 
-          <!-- Frente del sobre celeste (Group_63_2.png.webp guardado como ./sobre-frente.webp) -->
+          <!-- Frente del sobre (./sobre-frente.webp) -->
           <div id="template-front-layer" class="template-envelope-front-layer">
             <img
               id="template-front-img"
@@ -921,12 +948,20 @@
     });
 
     /* ---------------------------------------------------------
-       2. TARJETA QUE SUBE DEL SOBRE ESTILO TEMPLATE CON EL SCROLL
+       2. CARTA QUE SUBE DEL SOBRE ESTILO TEMPLATE CON EL SCROLL
     ---------------------------------------------------------- */
     const blessingsSection = document.getElementById("blessings-envelope-section");
     const templateLetterCard = document.getElementById("template-letter-card");
+    const templateOpenImg = document.getElementById("template-open-img");
+    const templateOpenLayer = document.getElementById("template-open-layer");
     const templateFrontImg = document.getElementById("template-front-img");
     const templateFrontLayer = document.getElementById("template-front-layer");
+
+    if (templateOpenImg && templateOpenLayer) {
+      templateOpenImg.addEventListener("error", () => {
+        templateOpenLayer.classList.add("missing-img");
+      });
+    }
 
     if (templateFrontImg && templateFrontLayer) {
       templateFrontImg.addEventListener("error", () => {
@@ -941,7 +976,7 @@
       const scrolled = Math.min(Math.max(-rect.top, 0), scrollableDistance);
       const progress = scrolled / scrollableDistance;
 
-      const translateY = 45 - progress * 100;
+      const translateY = 50 - progress * 115;
       templateLetterCard.style.transform = `translateY(${translateY}px)`;
     }
 
