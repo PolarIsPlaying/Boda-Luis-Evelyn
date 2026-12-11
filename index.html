@@ -114,6 +114,14 @@
       pointer-events: none;
     }
 
+    /* Flores azules nítidas con suavizado ligero en el borde exterior */
+    .floral-decor-img {
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(30, 46, 61, 0.14));
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 66%, rgba(0, 0, 0, 0) 96%);
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 66%, rgba(0, 0, 0, 0) 96%);
+    }
+
     /* =========================================================
        SOBRE UNIDO: SOBRE-ABIERTO.WEBP BASE + SOBRE-FRENTE.WEBP ANCLADO ABAJO
     ========================================================== */
@@ -395,63 +403,112 @@
   ========================================================== -->
   <main id="invitation-content" class="relative">
 
-    <!-- 2. PORTADA CON VIDEO DE FONDO (SOLO NOMBRES DE LOS NOVIOS) -->
-    <header class="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 text-center overflow-hidden">
-      <!-- EDITABLE: Guarda tu video en la misma carpeta como fondo-lago.mp4 -->
-      <video
-        id="hero-bg-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        poster="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=85"
-        class="absolute inset-0 w-full h-full object-cover object-center scale-105"
-      >
-        <source src="./fondo-lago.mp4" type="video/mp4" />
-      </video>
+    <!-- 2. PORTADA CON VIDEO VERTICAL COMPACTO CENTRADO + FLORES VERTICALES ESPACIADAS -->
+    <header class="relative min-h-screen flex items-center justify-center px-4 sm:px-8 py-14 sm:py-20 bg-gradient-to-b from-[#F5F9FD] via-[#F6FAFD] to-[#EBF3FA] overflow-hidden">
 
-      <div class="absolute inset-0 bg-gradient-to-b from-ivory/50 via-ivory/35 to-ivory/95"></div>
+      <!-- Esquina superior derecha (móvil y escritorio) -->
+      <img
+        src="./planta-flores-patron-borde-roca-azul_53876-1055494(1).png"
+        alt=""
+        aria-hidden="true"
+        class="floral-decor-img pointer-events-none absolute -top-3 -right-4 sm:top-4 sm:right-6 w-40 h-40 sm:w-56 sm:h-56 lg:w-64 lg:h-64 opacity-95 select-none z-10 rotate-90"
+      />
 
-      <div class="relative z-10 max-w-2xl mx-auto rounded-3xl bg-ivory/75 backdrop-blur-sm border border-white/85 px-7 py-12 sm:px-12 sm:py-16 shadow-sm">
-        <p class="text-xs uppercase tracking-[0.35em] text-goldDark font-medium mb-6">
-          ¡Nos Casamos!
-        </p>
+      <!-- Esquina inferior izquierda (móvil y escritorio) -->
+      <img
+        src="./planta-flores-patron-borde-roca-azul_53876-1055494(1).png"
+        alt=""
+        aria-hidden="true"
+        class="floral-decor-img pointer-events-none absolute -bottom-3 -left-4 sm:bottom-4 sm:left-6 w-40 h-40 sm:w-56 sm:h-56 lg:w-64 lg:h-64 opacity-95 select-none z-10 -rotate-90"
+      />
 
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-gold/40 bg-sand/80 mb-8">
-          <span class="font-editorial text-2xl text-goldDark tracking-widest">L&amp;E</span>
-        </div>
+      <!-- Guía vertical espaciada en los laterales en pantallas medianas y grandes -->
+      <img
+        src="./planta-flores-patron-borde-roca-azul_53876-1055494(1).png"
+        alt=""
+        aria-hidden="true"
+        class="floral-decor-img hidden md:block pointer-events-none absolute top-16 left-4 lg:left-10 w-52 h-52 lg:w-64 lg:h-64 opacity-85 select-none z-10 -rotate-90"
+      />
+      <img
+        src="./planta-flores-patron-borde-roca-azul_53876-1055494(1).png"
+        alt=""
+        aria-hidden="true"
+        class="floral-decor-img hidden md:block pointer-events-none absolute bottom-16 right-4 lg:right-10 w-52 h-52 lg:w-64 lg:h-64 opacity-85 select-none z-10 rotate-90"
+      />
 
-        <h2 class="font-editorial text-5xl sm:text-7xl font-normal text-charcoal leading-[1.08] tracking-tight">
-          Luis Eduardo
-          <span class="block text-lg sm:text-2xl tracking-[0.22em] uppercase font-sans font-light text-taupe mt-1">
-            García Pérez
-          </span>
+      <!-- Marco vertical compacto con el video de fondo y los nombres encima -->
+      <div class="relative z-20 w-full max-w-[380px] sm:max-w-[420px] min-h-[540px] sm:min-h-[620px] rounded-3xl overflow-hidden shadow-2xl border border-gold/35 flex flex-col items-center justify-center px-6 py-12 text-center">
+        <!-- EDITABLE: Video vertical en la misma carpeta como fondo-lago.mp4 -->
+        <video
+          id="hero-bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1080&q=85"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+        >
+          <source src="./fondo-lago.mp4" type="video/mp4" />
+        </video>
 
-          <span class="block font-editorial italic text-3xl sm:text-4xl text-gold my-4">&amp;</span>
+        <!-- Velo muy ligero para que se aprecie el movimiento del video -->
+        <div class="absolute inset-0 bg-gradient-to-b from-ivory/25 via-ivory/15 to-ivory/40"></div>
 
-          Evelyn Yohana
-          <span class="block text-lg sm:text-2xl tracking-[0.22em] uppercase font-sans font-light text-taupe mt-1">
-            Sotoj Cardona
-          </span>
-        </h2>
+        <!-- Caja translúcida ligera para que el video destaque detrás de los nombres -->
+        <div class="relative z-10 w-full rounded-2xl bg-ivory/45 backdrop-blur-[1px] border border-white/60 px-5 py-8 sm:px-7 sm:py-10">
+          <p class="text-[11px] uppercase tracking-[0.35em] text-goldDark font-semibold mb-4">
+            ¡Nos Casamos!
+          </p>
 
-        <div class="w-16 h-[1px] bg-gold/60 mx-auto my-8"></div>
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full border border-gold/40 bg-sand/70 mb-6">
+            <span class="font-editorial text-xl text-goldDark tracking-widest">L&amp;E</span>
+          </div>
 
-        <p class="font-editorial italic text-xl sm:text-2xl text-charcoal/90 max-w-lg mx-auto leading-relaxed">
-          “El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección.”
-        </p>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-charcoal leading-[1.08] tracking-tight">
+            Luis Eduardo
+            <span class="block text-sm sm:text-base tracking-[0.22em] uppercase font-sans font-normal text-charcoal/80 mt-1">
+              García Pérez
+            </span>
 
-        <div class="mt-10 animate-bounce text-goldDark/80">
-          <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-          </svg>
+            <span class="block font-editorial italic text-2xl sm:text-3xl text-goldDark my-3">&amp;</span>
+
+            Evelyn Yohana
+            <span class="block text-sm sm:text-base tracking-[0.22em] uppercase font-sans font-normal text-charcoal/80 mt-1">
+              Sotoj Cardona
+            </span>
+          </h2>
+
+          <div class="w-14 h-[1px] bg-gold/60 mx-auto my-6"></div>
+
+          <p class="font-editorial italic text-lg sm:text-xl text-charcoal max-w-sm mx-auto leading-relaxed">
+            “El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección.”
+          </p>
+
+          <div class="mt-7 animate-bounce text-goldDark">
+            <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </div>
         </div>
       </div>
     </header>
 
     <!-- 3. BENDICIÓN Y PADRES ARRIBA + SOBRE CON CARTA DESLIZÁNDOSE AL HACER SCROLL -->
-    <section id="blessings-envelope-section" class="py-20 px-4 sm:px-6 bg-sand/70 border-y border-champagne text-center">
-      <div class="max-w-xl mx-auto mb-10">
+    <section id="blessings-envelope-section" class="relative py-20 px-4 sm:px-6 bg-sand/70 border-y border-champagne text-center overflow-hidden">
+      <img
+        src="./planta-flores-patron-borde-roca-azul_53876-1055494(1).png"
+        alt=""
+        aria-hidden="true"
+        class="floral-decor-img hidden md:block pointer-events-none absolute top-10 right-4 lg:right-12 w-48 h-48 lg:w-60 lg:h-60 opacity-80 select-none z-0 rotate-90"
+      />
+      <img
+        src="./planta-flores-patron-borde-roca-azul_53876-1055494(1).png"
+        alt=""
+        aria-hidden="true"
+        class="floral-decor-img hidden md:block pointer-events-none absolute bottom-10 left-4 lg:left-12 w-48 h-48 lg:w-60 lg:h-60 opacity-80 select-none z-0 -rotate-90"
+      />
+
+      <div class="relative z-10 max-w-xl mx-auto mb-10">
         <p class="text-[11px] uppercase tracking-[0.25em] text-goldDark font-semibold mb-5">
           Con la bendición de Dios y de nuestros padres
         </p>
@@ -472,7 +529,7 @@
         </div>
       </div>
 
-      <div class="w-full max-w-xl mx-auto">
+      <div class="relative z-10 w-full max-w-xl mx-auto">
         <p class="text-[11px] uppercase tracking-[0.25em] text-taupe mb-4">
           Haz scroll lentamente para sacar la carta del sobre
         </p>
@@ -511,8 +568,21 @@
     </section>
 
     <!-- 4. TARJETA INTERACTIVA: RASCA PARA DESCUBRIR LA FECHA -->
-    <section class="reveal py-24 px-6">
-      <div class="max-w-xl mx-auto text-center">
+    <section class="reveal relative py-24 px-6 overflow-hidden">
+      <img
+        src="./planta-flores-patron-borde-roca-azul_53876-1055494(1).png"
+        alt=""
+        aria-hidden="true"
+        class="floral-decor-img hidden md:block pointer-events-none absolute top-14 left-4 lg:left-12 w-48 h-48 lg:w-60 lg:h-60 opacity-80 select-none z-0 -rotate-90"
+      />
+      <img
+        src="./planta-flores-patron-borde-roca-azul_53876-1055494(1).png"
+        alt=""
+        aria-hidden="true"
+        class="floral-decor-img hidden md:block pointer-events-none absolute bottom-14 right-4 lg:right-12 w-48 h-48 lg:w-60 lg:h-60 opacity-80 select-none z-0 rotate-90"
+      />
+
+      <div class="relative z-10 max-w-xl mx-auto text-center">
         <p class="text-[11px] uppercase tracking-[0.32em] text-gold mb-3">Reserva la Fecha</p>
         <h3 class="font-editorial text-4xl sm:text-5xl text-charcoal mb-3">The Date</h3>
         <p class="text-xs uppercase tracking-[0.2em] text-taupe mb-10">
@@ -590,8 +660,21 @@
     </section>
 
     <!-- 6. ITINERARIO DEL EVENTO CON LAS NUBES DE IMAGEN -->
-    <section class="py-24 px-6 overflow-hidden">
-      <div class="max-w-2xl mx-auto">
+    <section class="relative py-24 px-6 overflow-hidden">
+      <img
+        src="./planta-flores-patron-borde-roca-azul_53876-1055494(1).png"
+        alt=""
+        aria-hidden="true"
+        class="floral-decor-img hidden md:block pointer-events-none absolute top-16 right-4 lg:right-12 w-48 h-48 lg:w-60 lg:h-60 opacity-80 select-none z-0 rotate-90"
+      />
+      <img
+        src="./planta-flores-patron-borde-roca-azul_53876-1055494(1).png"
+        alt=""
+        aria-hidden="true"
+        class="floral-decor-img hidden md:block pointer-events-none absolute bottom-16 left-4 lg:left-12 w-48 h-48 lg:w-60 lg:h-60 opacity-80 select-none z-0 -rotate-90"
+      />
+
+      <div class="relative z-10 max-w-2xl mx-auto">
         <div class="reveal text-center mb-16">
           <p class="text-[11px] uppercase tracking-[0.32em] text-gold mb-3">Programa del Día</p>
           <h3 class="font-editorial text-4xl sm:text-5xl text-charcoal">Itinerario</h3>
