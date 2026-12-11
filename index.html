@@ -115,18 +115,19 @@
     }
 
     /* =========================================================
-       SOBRE CON SOBRE-ABIERTO.WEBP + SOBRE-FRENTE.WEBP
+       SOBRE UNIDO: SOBRE-ABIERTO.WEBP BASE + SOBRE-FRENTE.WEBP ANCLADO ABAJO
     ========================================================== */
     .template-envelope-wrapper {
       position: relative;
       width: 100%;
-      max-width: 440px;
+      max-width: 390px;
       margin: 0 auto;
     }
 
     .template-open-back-layer {
       position: relative;
       z-index: 5;
+      width: 100%;
       pointer-events: none;
     }
 
@@ -140,7 +141,7 @@
     .template-open-fallback {
       display: none;
       width: 100%;
-      height: 360px;
+      height: 410px;
       background: linear-gradient(180deg, #C7E1F5 0%, #AED2EE 100%);
       border-radius: 14px;
     }
@@ -152,26 +153,29 @@
       display: block;
     }
 
-    /* Tarjeta blanca que sube desde el interior del sobre */
+    /* Tarjeta blanca centrada dentro del sobre y deslizable con el scroll */
     .template-letter-card {
-      position: relative;
-      z-index: 15;
-      margin: -225px auto 0;
-      width: 82%;
+      position: absolute;
+      z-index: 12;
+      left: 10%;
+      right: 10%;
+      bottom: 27%;
       background: #FFFFFF;
-      border-radius: 6px;
-      padding: 26px 22px 30px;
-      box-shadow: 0 14px 32px rgba(30, 46, 61, 0.18);
+      border-radius: 4px;
+      padding: 16px 16px 20px;
+      box-shadow: 0 10px 26px rgba(30, 46, 61, 0.16);
       border: 1px solid rgba(182, 210, 232, 0.45);
-      transition: transform 0.18s ease-out;
+      transition: transform 0.14s ease-out;
       will-change: transform;
     }
 
-    /* Frente del sobre sobrepuesto abajo */
+    /* Frente del sobre pegado exactamente a la base del sobre completo */
     .template-envelope-front-layer {
-      position: relative;
-      z-index: 25;
-      margin-top: -155px;
+      position: absolute;
+      z-index: 20;
+      left: 0;
+      right: 0;
+      bottom: 0;
       pointer-events: none;
     }
 
@@ -179,13 +183,12 @@
       display: block;
       width: 100%;
       height: auto;
-      filter: drop-shadow(0 10px 20px rgba(30, 46, 61, 0.14));
     }
 
     .template-front-fallback {
       display: none;
       width: 100%;
-      height: 220px;
+      height: 215px;
       background: linear-gradient(180deg, #CBE3F6 0%, #B4D5EF 100%);
       border-radius: 6px 6px 14px 14px;
       border: 1px solid #9EC4E4;
@@ -298,7 +301,7 @@
       <p class="text-[11px] uppercase tracking-[0.35em] text-taupe mb-2">Invitación de Boda</p>
 
       <h1 class="font-editorial text-4xl sm:text-5xl font-normal tracking-wide text-charcoal mb-1">
-        Luis <span class="italic text-gold">&</span> Evelyn
+        Luis <span class="italic text-gold">&amp;</span> Evelyn
       </h1>
 
       <p class="text-xs tracking-[0.25em] uppercase text-taupe mb-7">
@@ -331,7 +334,7 @@
         >
           <div class="w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-full border border-sky-100/60 flex items-center justify-center">
             <span class="font-editorial text-2xl tracking-widest text-white font-medium select-none">
-              L&E
+              L&amp;E
             </span>
           </div>
         </button>
@@ -415,7 +418,7 @@
         </p>
 
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-gold/40 bg-sand/80 mb-8">
-          <span class="font-editorial text-2xl text-goldDark tracking-widest">L&E</span>
+          <span class="font-editorial text-2xl text-goldDark tracking-widest">L&amp;E</span>
         </div>
 
         <h2 class="font-editorial text-5xl sm:text-7xl font-normal text-charcoal leading-[1.08] tracking-tight">
@@ -424,7 +427,7 @@
             García Pérez
           </span>
 
-          <span class="block font-editorial italic text-3xl sm:text-4xl text-gold my-4">&</span>
+          <span class="block font-editorial italic text-3xl sm:text-4xl text-gold my-4">&amp;</span>
 
           Evelyn Yohana
           <span class="block text-lg sm:text-2xl tracking-[0.22em] uppercase font-sans font-light text-taupe mt-1">
@@ -447,7 +450,7 @@
     </header>
 
     <!-- 3. BENDICIÓN Y PADRES ARRIBA + SOBRE CON CARTA DESLIZÁNDOSE AL HACER SCROLL -->
-    <section id="blessings-envelope-section" class="min-h-[130vh] flex flex-col items-center justify-start pt-14 sm:pt-20 pb-24 px-4 sm:px-6 bg-sand/70 border-y border-champagne text-center">
+    <section id="blessings-envelope-section" class="py-20 px-4 sm:px-6 bg-sand/70 border-y border-champagne text-center">
       <div class="max-w-xl mx-auto mb-10">
         <p class="text-[11px] uppercase tracking-[0.25em] text-goldDark font-semibold mb-5">
           Con la bendición de Dios y de nuestros padres
@@ -469,8 +472,8 @@
         </div>
       </div>
 
-      <div class="sticky top-8 sm:top-12 z-10 w-full max-w-xl mx-auto">
-        <p class="text-[11px] uppercase tracking-[0.25em] text-taupe mb-3">
+      <div class="w-full max-w-xl mx-auto">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-taupe mb-4">
           Haz scroll lentamente para sacar la carta del sobre
         </p>
 
@@ -488,12 +491,12 @@
 
           <!-- Carta blanca con únicamente el mensaje solicitado -->
           <div id="template-letter-card" class="template-letter-card">
-            <p class="font-editorial text-xl sm:text-2xl text-charcoal leading-relaxed">
+            <p class="font-editorial text-base sm:text-lg text-charcoal leading-snug">
               Queridos familiares y amigos, su compañía y cariño hacen que este día sea aún más especial. Tenemos el honor de invitarles a celebrar el inicio de nuestra vida juntos.
             </p>
           </div>
 
-          <!-- Frente del sobre (./sobre-frente.webp) -->
+          <!-- Frente del sobre superpuesto abajo (./sobre-frente.webp) -->
           <div id="template-front-layer" class="template-envelope-front-layer">
             <img
               id="template-front-img"
@@ -579,7 +582,7 @@
           />
           <div class="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent flex items-end justify-center pb-8 px-6 text-center">
             <p class="font-editorial italic text-2xl sm:text-3xl text-ivory">
-              “Para siempre comienza hoy — L & E”
+              “Para siempre comienza hoy — L &amp; E”
             </p>
           </div>
         </div>
@@ -627,7 +630,7 @@
             </div>
             <span class="absolute -left-[34px] top-6 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-ivory"></span>
             <p class="text-xs uppercase tracking-[0.25em] text-goldDark font-semibold">17:30 hrs</p>
-            <h4 class="font-editorial text-2xl text-charcoal mt-1">Compartir & Sesión de Fotos</h4>
+            <h4 class="font-editorial text-2xl text-charcoal mt-1">Compartir &amp; Sesión de Fotos</h4>
             <p class="text-sm text-taupe mt-1">Felicitaciones, fotografías y momento especial con los novios.</p>
           </div>
 
@@ -797,7 +800,7 @@
 
           <div>
             <label for="wishes" class="block text-xs uppercase tracking-[0.2em] text-charcoal mb-2">
-              Mensaje o buenos deseos para Luis & Evelyn
+              Mensaje o buenos deseos para Luis &amp; Evelyn
             </label>
             <textarea
               id="wishes"
@@ -860,7 +863,7 @@
     <footer class="py-16 px-6 text-center border-t border-champagne bg-sand/50">
       <p class="font-editorial italic text-2xl text-taupe mb-2">¡Esperamos verte ahí!</p>
       <h4 class="font-editorial text-4xl text-charcoal tracking-wide">
-        Luis <span class="italic text-gold">&</span> Evelyn
+        Luis <span class="italic text-gold">&amp;</span> Evelyn
       </h4>
       <p class="text-[11px] uppercase tracking-[0.3em] text-taupe mt-3">
         23 · 01 · 2027 · Amatitlán
@@ -948,7 +951,7 @@
     });
 
     /* ---------------------------------------------------------
-       2. CARTA QUE SUBE DEL SOBRE ESTILO TEMPLATE CON EL SCROLL
+       2. CARTA QUE SUBE DEL SOBRE UNIDO CON EL SCROLL
     ---------------------------------------------------------- */
     const blessingsSection = document.getElementById("blessings-envelope-section");
     const templateLetterCard = document.getElementById("template-letter-card");
@@ -972,11 +975,14 @@
     function updateTemplateLetterOnScroll() {
       if (!blessingsSection || !templateLetterCard) return;
       const rect = blessingsSection.getBoundingClientRect();
-      const scrollableDistance = Math.max(1, blessingsSection.offsetHeight - window.innerHeight * 0.65);
-      const scrolled = Math.min(Math.max(-rect.top, 0), scrollableDistance);
-      const progress = scrolled / scrollableDistance;
+      const totalTravel = Math.max(1, rect.height);
+      const visibleProgress = Math.min(
+        Math.max((window.innerHeight - rect.top) / (window.innerHeight + totalTravel * 0.45), 0),
+        1
+      );
 
-      const translateY = 50 - progress * 115;
+      // Desplazamiento amplio para que toda la carta quede legible al hacer scroll
+      const translateY = 24 - visibleProgress * 115;
       templateLetterCard.style.transform = `translateY(${translateY}px)`;
     }
 
